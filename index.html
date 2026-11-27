@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Password Strength Analyzer</title>
+
+   <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css', v=2) }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <div class="lock">🔐</div>
+
+            <h1>Password Strength Analyzer</h1>
+
+            <p>
+                Check your password security
+                and improve its strength.
+            </p>
+        </header>
+
+        <div class="card">
+
+            <form method="POST" autocomplete="off">
+
+                <label for="password">
+                    Enter a sample password
+                </label>
+
+                <div class="input-box">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter sample password"
+                        value="{{ password }}"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        class="show-btn">
+                        Show
+                    </button>
+
+                </div>
+
+                <div class="buttons">
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="analyze">
+                        Analyze Password
+                    </button>
+
+                    <button
+                        type="submit"
+                        name="action"
+                        value="generate"
+                        formnovalidate
+                        class="generate-btn">
+                        Generate Password
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="privacy">
+                Use sample passwords only.
+                This application does not save passwords.
+            </p>
+
+            {% if result %}
+
+            <div class="result">
+
+                <h2>Password Strength</h2>
+
+                <h1 class="{{ result.color }}">
+                    {{ result.strength }}
+                </h1>
+
+                <p>
+                    Score: {{ result.score }}/5
+                </p>
+
+                <div class="progress">
+
+                    <div
+                        class="progress-fill {{ result.color }}"
+                        style="width: {{ result.score * 20 }}%">
+                    </div>
+
+                </div>
+
+                <h3>Security Checklist</h3>
+
+                <ul class="checklist">
+
+                    {% for name, passed in result.checks.items() %}
+
+                    <li>
+                        <span>{{ name }}</span>
+
+                        <strong class="{{ 'pass' if passed else 'fail' }}">
+                            {{ '✓ Pass' if passed else '✗ Missing' }}
+                        </strong>
+                    </li>
+
+                    {% endfor %}
+
+                </ul>
+
+                <h3>Suggestions</h3>
+
+                <ul>
+
+                    {% for suggestion in result.suggestions %}
+
+                    <li>{{ suggestion }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <footer>
+            <p>
+                Password Strength Analyzer
+                | Python + Flask Project
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+
+        const passwordInput =
+            document.getElementById("password");
+
+        const toggleButton =
+            document.getElementById("togglePassword");
+
+        toggleButton.addEventListener("click", function() {
+
+            if (passwordInput.type === "password") {
+
+                passwordInput.type = "text";
+                toggleButton.textContent = "Hide";
+
+            } else {
+
+                passwordInput.type = "password";
+                toggleButton.textContent = "Show";
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
